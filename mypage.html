@@ -1672,6 +1672,22 @@ body.nh-all{overflow:hidden}
 }
 .page.C:not(.orig) section.sec.faq2.nhR{padding-top:50px!important;padding-bottom:240px!important}
 @media (max-width:760px){.page.C:not(.orig) section.sec.faq2.nhR{padding-top:24px!important;padding-bottom:150px!important}}
+
+/* 히어로: 발송하기(quote.html) 히어로 기준 */
+.page.C .mp-sec .ttl{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif!important;font-size:clamp(52px,calc(86/1440*100vw),88px)!important;font-weight:800!important;letter-spacing:-.04em!important;line-height:1.05!important;color:#141414!important}
+.page.C:not(.orig) .mp-sec .ttl,.page.C:not(.orig) .mp-sec .mp-sub{grid-column:1 / -1!important}
+.page.C .mp-sec .ttl{white-space:nowrap}
+.page.C .mp-sec .ttl .hl{color:#D40511!important}
+.page.C .mp-sec .mp-sub{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif!important;font-size:clamp(17px,1.7vw,24px)!important;font-weight:400!important;letter-spacing:-.01em!important;color:#3a3833!important;line-height:1.5!important;margin-top:clamp(14px,calc(21/1440*100vw),22px)!important}
+/* 섹션 타이틀(My delivery · Need help?): 발송하기 'Find Your Rate' 기준 */
+#stage .page.C .sec-h{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif!important;font-size:clamp(26px,calc(32/1440*100vw),34px)!important;font-weight:800!important;letter-spacing:-.03em!important;line-height:1.15!important;color:#121212!important}
+#stage .page.C .sec-h .hl{color:#D40511!important}
+#stage .page.C .sec-p:not(.nh-hint){font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif!important;font-size:clamp(15px,calc(16/1440*100vw),17px)!important;font-weight:400!important;letter-spacing:-.01em!important;line-height:1.5!important;color:#5f5e5a!important;margin-top:12px!important}
+/* 상단 여백: 발송하기 추가 여백 clamp(88px,5vw,120px)의 절반 */
+@media (min-width:821px){
+  .mp-sec{padding-top:calc(23/1288*100vw + max(52px,37/1288*100vw) + clamp(44px,2.5vw,60px))!important}
+  body.compare .mp-sec{padding-top:calc(26px + max(52px,37/1288*100vw) + clamp(44px,2.5vw,60px))!important}
+}
 </style>
 </head>
 <body>
@@ -1689,10 +1705,10 @@ const CATS = [
   {key:'claims', en:'Claims', ko:'보상', items:['보상 신청','진행 현황','환불 요청','서류 제출','보상 기준']},
 ];
 const FAQ = [
-  {q:'픽업 변경되나요?', a:'기사님 출발 전까지 <span style="white-space:nowrap">변경·취소할</span> 수 있어요. 픽업 예약 관리에서 가능해요.', img:'f1'},
-  {q:'운송장 재출력 되나요?', a:'발송 > 운송장 출력에서 언제든 재출력할 수 있어요. 붙인 운송장도<br>재출력 가능해요.', img:'f2'},
-  {q:'포인트는 언제 쌓이나요?', a:'배송 완료 다음 날 포인트가 적립돼요. 다음 결제 때 바로 사용 가능해요.', img:'f3'},
-  {q:'파손되면 어떡하죠?', a:'박스와 물건 사진을 먼저 찍어 두세요. 보상 > 보상 신청에 올리면 접수돼요.', img:'f4'},
+  {q:'픽업 날짜를 바꾸려면?', a:'기사님 출발 전까지 <span style="white-space:nowrap">변경·취소가</span> 가능합니다. 픽업 예약 관리에서 바꾸면 됩니다.', img:'f1'},
+  {q:'운송장을 다시 뽑으려면?', a:'발송 > 운송장 출력에서 언제든 다시 출력됩니다. 이미 붙인 운송장도<br>재출력 대상입니다.', img:'f2'},
+  {q:'포인트는 언제 쌓이나요?', a:'배송 완료 다음 날 포인트가 쌓입니다. 다음 결제 때 바로 쓸 수 있습니다.', img:'f3'},
+  {q:'물건이 파손됐다면?', a:'상자와 물건 사진을 찍어 보상 신청에 올리면 접수됩니다.', img:'f4'},
 ];
 const DESC = {
   A:'<strong>A안 3단 세로</strong> 카테고리를 누르면 가운데에 세부 메뉴가 열립니다.',
@@ -1714,7 +1730,7 @@ const header = () => `
 const cs = () => `
 <section class="cs"><div class="bg" style="background-image:url(${IMG.cargo})"></div><div class="in wrap">
   <h2>Customer <span class="hl">Service</span></h2>
-  <p>요금, 일정, 보상, 통관 문의는<br>상담원이 직접 안내해 드려요.</p>
+  <p>요금, 일정, 보상, 통관 문의는<br>상담원이 직접 안내해 드립니다.</p>
   <div class="btns"><button class="btn w" data-toast="ARS 연결은 준비 중입니다">${phone}ARS</button><button class="btn r" data-toast="전화 상담 연결은 준비 중입니다">${phone}전화 상담</button></div>
 </div></section>`;
 
@@ -1724,7 +1740,7 @@ const footer = () => `
 const faqCards = () => `
 <section class="sec faq2"><div class="wrap">
   <h2 class="sec-h">Need Help?</h2>
-  <p class="sec-p">원하시는 답이 없다면 고객센터와 이야기해 보세요.</p>
+  <p class="sec-p">자주 묻는 질문을 모았습니다.</p>
   <div class="cards">${FAQ.map(f=>`
     <button class="card" aria-expanded="false">
       <div class="im" style="background-image:url(${IMG[f.img]})"></div>
@@ -1740,7 +1756,7 @@ ${header()}
 <section class="sec mp-sec"><div class="wrap mp-wrap grid">
   <div>
     <h1 class="ttl">My <span class="hl">page</span></h1>
-  <p class="mp-sub">보낸 내역과 내 정보를 여기서 관리하세요.</p>
+  <p class="mp-sub">보낸 배송과 계정 정보를 관리합니다.</p>
     <div class="mp-vis" aria-hidden="true"></div>
     <div class="acc">${CATS.map((c,i)=>`
       <div class="ai" data-i="${i}">
@@ -1931,13 +1947,13 @@ function nhAddDelivery(pg){
   const f=pg.querySelector('section.faq2'); if(!f) return;
   const S=['접수','픽업','국제운송','통관','배송','완료'];
   const D=[
-   {no:'3333 300 000',fc:'Seoul',tc:'Tokyo',fcc:'대한민국',tcc:'일본',st:'국제운송',k:'go',eta:'11월 23일',d:'D-1',step:2,svc:'Express Worldwide',w:'1.0 kg',ev:'비행기에 실렸어요 · 인천공항 출발',t:'11.22 11:45'},
-   {no:'1234 567 890',fc:'Seoul',tc:'New York',fcc:'대한민국',tcc:'미국',st:'통관 중',k:'cu',eta:'11월 26일',d:'D-4',step:3,svc:'Express Worldwide',w:'2.4 kg',ev:'뉴욕 세관에서 통관을 진행하고 있어요',t:'11.22 09:10'},
-   {no:'9876 543 210',fc:'Busan',tc:'Singapore',fcc:'대한민국',tcc:'싱가포르',st:'배송 완료',k:'ok',eta:'11월 18일 완료',d:'',step:5,svc:'Express Economy',w:'0.6 kg',ev:'받는 분이 수령했어요',t:'11.18 14:02'},
-   {no:'5555 222 111',fc:'Seoul',tc:'London',fcc:'대한민국',tcc:'영국',st:'배송 완료',k:'ok',eta:'11월 12일 완료',d:'',step:5,svc:'Express Worldwide',w:'3.2 kg',ev:'받는 분이 수령했어요',t:'11.12 10:30'},
-   {no:'4444 818 202',fc:'Seoul',tc:'Shanghai',fcc:'대한민국',tcc:'중국',st:'배송 완료',k:'ok',eta:'11월 9일 완료',d:'',step:5,svc:'Express Economy',w:'1.5 kg',ev:'받는 분이 수령했어요',t:'11.09 16:48'},
-   {no:'7070 123 456',fc:'Incheon',tc:'Sydney',fcc:'대한민국',tcc:'호주',st:'배송 완료',k:'ok',eta:'11월 5일 완료',d:'',step:5,svc:'Express Worldwide',w:'0.8 kg',ev:'받는 분이 수령했어요',t:'11.05 12:15'},
-   {no:'2020 909 303',fc:'Seoul',tc:'Frankfurt',fcc:'대한민국',tcc:'독일',st:'배송 완료',k:'ok',eta:'11월 2일 완료',d:'',step:5,svc:'Express Economy',w:'2.0 kg',ev:'받는 분이 수령했어요',t:'11.02 09:05'}];
+   {no:'3333 300 000',fc:'Seoul',tc:'Tokyo',fcc:'대한민국',tcc:'일본',st:'국제운송',k:'go',eta:'11월 23일',d:'D-1',step:2,svc:'Express Worldwide',w:'1.0 kg',ev:'인천공항에서 출발했습니다',t:'11.22 11:45'},
+   {no:'1234 567 890',fc:'Seoul',tc:'New York',fcc:'대한민국',tcc:'미국',st:'통관 중',k:'cu',eta:'11월 26일',d:'D-4',step:3,svc:'Express Worldwide',w:'2.4 kg',ev:'뉴욕 세관에서 통관 중입니다',t:'11.22 09:10'},
+   {no:'9876 543 210',fc:'Busan',tc:'Singapore',fcc:'대한민국',tcc:'싱가포르',st:'배송 완료',k:'ok',eta:'11월 18일 완료',d:'',step:5,svc:'Express Economy',w:'0.6 kg',ev:'받는 분께 전달되었습니다',t:'11.18 14:02'},
+   {no:'5555 222 111',fc:'Seoul',tc:'London',fcc:'대한민국',tcc:'영국',st:'배송 완료',k:'ok',eta:'11월 12일 완료',d:'',step:5,svc:'Express Worldwide',w:'3.2 kg',ev:'받는 분께 전달되었습니다',t:'11.12 10:30'},
+   {no:'4444 818 202',fc:'Seoul',tc:'Shanghai',fcc:'대한민국',tcc:'중국',st:'배송 완료',k:'ok',eta:'11월 9일 완료',d:'',step:5,svc:'Express Economy',w:'1.5 kg',ev:'받는 분께 전달되었습니다',t:'11.09 16:48'},
+   {no:'7070 123 456',fc:'Incheon',tc:'Sydney',fcc:'대한민국',tcc:'호주',st:'배송 완료',k:'ok',eta:'11월 5일 완료',d:'',step:5,svc:'Express Worldwide',w:'0.8 kg',ev:'받는 분께 전달되었습니다',t:'11.05 12:15'},
+   {no:'2020 909 303',fc:'Seoul',tc:'Frankfurt',fcc:'대한민국',tcc:'독일',st:'배송 완료',k:'ok',eta:'11월 2일 완료',d:'',step:5,svc:'Express Economy',w:'2.0 kg',ev:'받는 분께 전달되었습니다',t:'11.02 09:05'}];
 
   const ST=(cx,cy,r,rot=0)=>{let d='';for(let i=0;i<10;i++){const a=(rot-90+i*36)*Math.PI/180,rr=i%2?r*.382:r;d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(2)+' '+(cy+rr*Math.sin(a)).toFixed(2);}return `<path d="${d}Z"/>`;};
   const UJ=(w,h)=>`<g><rect width="${w}" height="${h}" fill="#012169"/><path d="M0 0L${w} ${h}M${w} 0L0 ${h}" stroke="#fff" stroke-width="${h*.2}"/><path d="M0 0L${w} ${h}M${w} 0L0 ${h}" stroke="#C8102E" stroke-width="${h*.08}"/><path d="M${w/2} 0V${h}M0 ${h/2}H${w}" stroke="#fff" stroke-width="${h*.333}"/><path d="M${w/2} 0V${h}M0 ${h/2}H${w}" stroke="#C8102E" stroke-width="${h*.2}"/></g>`;
@@ -1957,7 +1973,7 @@ function nhAddDelivery(pg){
   const row=(x,i)=>`<div class="dlitem ${i>2?'extra':''}"><button class="dlrow" aria-expanded="false"><span class="dlno">${x.no}</span><span class="dlr">${FLAG(x.fcc)}<span class="dlrt">${x.fc}</span><span class="dlra dlrt">${RA}</span><span class="dlrt dlto">${FLAG(x.tcc)}${x.tc}</span><span class="dlcc">${x.fcc}</span><span class="dlra dlcc"></span><span class="dlcc">${x.tcc}</span></span><span class="dlsd k-${x.k}"><i></i>${x.st}</span><span class="dleta ${x.d?'':'done'}">${x.eta}${x.d?`<span class="dldd">${x.d}</span>`:''}</span><span class="dlchev"></span></button>
    <div class="dldet"><div class="dldet-in">${rail(x)}<div class="dlinfo"><div><em>최근 기록<i class="dlsep"></i><span class="dltm">${x.t}</span></em><b>${x.ev}</b></div><div><em>서비스</em><b>${x.svc}</b></div><div><em>무게</em><b>${x.w}</b></div><a class="dlgo">배송조회에서 보기<svg class="dlgoa" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></div></div></div></div>`;
   const done=D.filter(x=>x.k=='ok').length, ing=D.length-done;
-  const h=`<div class="hdr"><div><h2 class="sec-h">My <span class="hl">delivery</span></h2><p class="sec-p">최근 3개월 동안 보낸 배송 내역이에요.</p></div>
+  const h=`<div class="hdr"><div><h2 class="sec-h">My <span class="hl">delivery</span></h2><p class="sec-p">최근 3개월간 보낸 배송 내역입니다.</p></div>
 <div class="stat"><div><em>진행 중</em><b>${ing}<small>건</small></b></div><div class="off"><em>배송 완료</em><b>${done}<small>건</small></b></div></div></div>
 <div class="list">${D.map(row).join('')}</div>
 <div class="foot"><button class="more" aria-expanded="false"><span class="t1">전체 배송 내역 ${D.length}건</span><span class="t2">접기</span><span class="mi"></span></button></div>`;
@@ -2011,8 +2027,8 @@ const PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const F = FAQ.map((f,i)=>({...f, i, n:String(i+1).padStart(2,'0'), ko:KO[i], en:EN[i], ic:IC[i], src:IMG[f.img]}));
 const bg = f => `style="background-image:url(${f.src})"`;
 const map = fn => F.map(fn).join('');
-const HEAD = (c='') => `<div class="nh-head ${c}"><h2 class="sec-h">Need <span class="hl">help?</span></h2><p class="sec-p">원하시는 답이 없다면 고객센터와 이야기해 보세요.</p></div>`;
-const HEADBTN = () => `<div class="nh-head row"><div><h2 class="sec-h">Need Help?</h2><p class="sec-p">원하시는 답이 없다면 고객센터와 이야기해 보세요.</p></div><span class="nh-btn">${PH}고객센터 연결</span></div>`;
+const HEAD = (c='') => `<div class="nh-head ${c}"><h2 class="sec-h">Need <span class="hl">help?</span></h2><p class="sec-p">자주 묻는 질문을 모았습니다.</p></div>`;
+const HEADBTN = () => `<div class="nh-head row"><div><h2 class="sec-h">Need Help?</h2><p class="sec-p">자주 묻는 질문을 모았습니다.</p></div><span class="nh-btn">${PH}고객센터 연결</span></div>`;
 const LBL = f => `<span class="nh-mono">Q.${f.n} · ${f.en}</span>`;
 const LINK = `<span class="nh-link">자세히 보기 ${AR}</span>`;
 const panes = (inner, cls='') => `<div class="nh-panes ${cls}">${map(f=>`<div class="nh-pane" data-i="${f.i}">${inner(f)}</div>`)}</div>`;
@@ -2091,8 +2107,8 @@ C: [
 ]};
 
 
-const HX = (c='') => `<div class="nh-head ${c}"><p class="nh-eb">FAQ · Support</p><h2 class="sec-h">Need <em>Help?</em></h2><p class="sec-p">원하시는 답이 없다면 고객센터와 이야기해 보세요.</p></div>`;
-const HXB = () => `<div class="nh-head row"><div><p class="nh-eb">FAQ · Support</p><h2 class="sec-h">Need <em>Help?</em></h2><p class="sec-p">원하시는 답이 없다면 고객센터와 이야기해 보세요.</p></div><span class="nh-btn">${PH}고객센터 연결</span></div>`;
+const HX = (c='') => `<div class="nh-head ${c}"><p class="nh-eb">FAQ · Support</p><h2 class="sec-h">Need <em>Help?</em></h2><p class="sec-p">자주 묻는 질문을 모았습니다.</p></div>`;
+const HXB = () => `<div class="nh-head row"><div><p class="nh-eb">FAQ · Support</p><h2 class="sec-h">Need <em>Help?</em></h2><p class="sec-p">자주 묻는 질문을 모았습니다.</p></div><span class="nh-btn">${PH}고객센터 연결</span></div>`;
 const SBAR = `<div class="sbar">${map(f=>`<i data-i="${f.i}"></i>`)}</div>`;
 const CHIPS = `<div class="chips">${map(f=>`<span class="nh-chip" data-i="${f.i}">${f.n} / 04 · ${f.en}</span>`)}</div>`;
 const TAGS = `<div class="tags">${map(f=>`<span class="nh-tag" data-i="${f.i}">Q.${f.n} · ${f.en}</span>`)}</div>`;
@@ -2151,7 +2167,7 @@ const QWRAP=q=>QBRK[q]?QBRK[q].map(g=>`<span class="qg">${g}</span>`).join(' '):
 V.F.push(['라운드 카드','원본 카드 형식 · 모서리 라운드 · 모서리 화살표 대신 원형 → 버튼 (누르면 답변, 화살표 아래로)', ()=>`
 <section class="sec faq2 nhR"><div class="wrap">
   <h2 class="sec-h">Need <span class="hl">help?</span></h2>
-  <p class="sec-p">원하시는 답이 없다면 고객센터와 이야기해 보세요.</p>
+  <p class="sec-p">자주 묻는 질문을 모았습니다.</p>
   <div class="cards">${FAQ.map(f=>`
     <button class="card" aria-expanded="false">
       <div class="im" style="background-image:url(${IMG[f.img]})"></div>
@@ -2167,9 +2183,9 @@ V.F.push(['라운드 카드','원본 카드 형식 · 모서리 라운드 · 모
     ()=>r[2]().replace('class="sec faq2 nhR"','class="sec faq2 nhR nhA"'),'cards']); }
 { const r=V.F.find(v=>v[0]==='라운드 카드');
   V.F.push(['라운드 카드 · 안내 문구','화살표 없이 설명 아래 안내 문구 · 카드를 누르면 답변',
-    ()=>r[2]().replace('class="sec faq2 nhR"','class="sec faq2 nhR nhN"').replace('원하시는 답이 없다면 고객센터와 이야기해 보세요.','질문을 누르면 답을 바로 볼 수 있어요.'),'cards']);
+    ()=>r[2]().replace('class="sec faq2 nhR"','class="sec faq2 nhR nhN"').replace('자주 묻는 질문을 모았습니다.','질문을 누르면 답을 바로 볼 수 있어요.'),'cards']);
   V.F.push(['라운드 카드 · 흰 덮개 · 안내 문구','흰 덮개 + 화살표 없음 + 안내 문구',
-    ()=>r[2]().replace('class="sec faq2 nhR"','class="sec faq2 nhR nhN nhW"').replace('원하시는 답이 없다면 고객센터와 이야기해 보세요.','질문을 누르면 답을 바로 볼 수 있어요.'),'cards']);
+    ()=>r[2]().replace('class="sec faq2 nhR"','class="sec faq2 nhR nhN nhW"').replace('자주 묻는 질문을 모았습니다.','질문을 누르면 답을 바로 볼 수 있어요.'),'cards']);
   V.F.push(['라운드 카드 · 흰 덮개','원형 화살표 · 이미지 전체에 흰 덮개 (이전 버전)',
     ()=>r[2]().replace('class="sec faq2 nhR"','class="sec faq2 nhR nhW nhA"'),'cards']); }
 /* C안 = 원형 대신 화살표만, 기존 '화살표만' 시안은 삭제 */
